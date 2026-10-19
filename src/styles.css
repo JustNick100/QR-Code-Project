@@ -1,1 +1,16 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --paper: #f4f6f8;
+  --ink: #13202c;
+  --ink-soft: #3a4a58;
+  --muted: #5e6e7b;
+  --line: #cdd5dc;
+  --accent: #1b5fc2;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Golos Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}/* You can add global styles to this file, and also import other style files */

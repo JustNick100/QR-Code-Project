@@ -1,0 +1,36 @@
+<main class="faq">
+  <header class="faq-header">
+    <h1>Проблема в компьютерном классе?</h1>
+    <p>Выберите, что случилось, и посмотрите, что делать.</p>
+  </header>
+
+  <ul class="faq-list">
+    <section class="faq-video">
+  <h2>Видеоинструкция</h2>
+  <video controls preload="metadata" playsinline>
+    <source src="videos/instruction.mp4" type="video/mp4" />
+    Ваш браузер не поддерживает воспроизведение видео.
+  </video>
+</section>
+    @for (item of items; track item.id) {
+      <li class="faq-item" [class.is-open]="openedId === item.id">
+        <button
+          type="button"
+          class="faq-question"
+          [attr.aria-expanded]="openedId === item.id"
+          [attr.aria-controls]="'faq-answer-' + item.id"
+          (click)="toggle(item.id)"
+        >
+          <span class="faq-question-text">{{ item.question }}</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="faq-answer" [id]="'faq-answer-' + item.id">
+          <div class="faq-answer-inner">
+            <p>{{ item.answer }}</p>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</main>
