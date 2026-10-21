@@ -1,17 +1,43 @@
 <main class="faq">
+  <div class="lang-switch" role="group" aria-label="Тіл / Язык">
+    <button
+      type="button"
+      class="lang-btn"
+      [class.is-active]="lang === 'kk'"
+      [attr.aria-pressed]="lang === 'kk'"
+      (click)="setLang('kk')"
+    >
+      ҚАЗ
+    </button>
+    <button
+      type="button"
+      class="lang-btn"
+      [class.is-active]="lang === 'ru'"
+      [attr.aria-pressed]="lang === 'ru'"
+      (click)="setLang('ru')"
+    >
+      РУС
+    </button>
+  </div>
+
   <header class="faq-header">
-    <h1>Проблема в компьютерном классе?</h1>
-    <p>Выберите, что случилось, и посмотрите, что делать.</p>
+    <div class="faq-org">
+      <span>{{ t(ui.institute) }}</span>
+      <span>{{ t(ui.technopark) }}</span>
+    </div>
+    <h1>{{ t(ui.title) }}</h1>
+    <p>{{ t(ui.subtitle) }}</p>
   </header>
 
+  <section class="faq-video">
+    <h2>{{ t(ui.videoTitle) }}</h2>
+    <video controls preload="metadata" playsinline>
+      <source src="videos/instruction.mp4" type="video/mp4" />
+      {{ t(ui.videoFallback) }}
+    </video>
+  </section>
+
   <ul class="faq-list">
-    <section class="faq-video">
-  <h2>Видеоинструкция</h2>
-  <video controls preload="metadata" playsinline>
-    <source src="videos/instruction.mp4" type="video/mp4" />
-    Ваш браузер не поддерживает воспроизведение видео.
-  </video>
-</section>
     @for (item of items; track item.id) {
       <li class="faq-item" [class.is-open]="openedId === item.id">
         <button
@@ -21,13 +47,72 @@
           [attr.aria-controls]="'faq-answer-' + item.id"
           (click)="toggle(item.id)"
         >
-          <span class="faq-question-text">{{ item.question }}</span>
+          <span class="faq-question-text">{{ t(item.question) }}</span>
           <span class="faq-icon" aria-hidden="true"></span>
         </button>
 
         <div class="faq-answer" [id]="'faq-answer-' + item.id">
           <div class="faq-answer-inner">
-            <p>{{ item.answer }}</p>
+            @if (item.isForm) {
+              <div class="problem-form">
+                @if (!sent) {
+                  <label for="problem-text">{{ t(ui.formLabel) }}</label>
+                  <textarea
+                    id="problem-text"
+                    rows="5"
+                    maxlength="1000"
+                    [placeholder]="t(ui.formPlaceholder)"
+                    [value]="problemText"
+                    (input)="onProblemInput($event)"
+                  ></textarea>
+                  <div class="problem-footer">
+                    <span class="problem-counter">{{ problemText.length }} / 1000</span>
+                    <button
+                      type="button"
+                      class="problem-send"
+                      [disabled]="!problemText.trim()"
+                      (click)="send()"
+                    >
+                      {{ t(ui.send) }}
+                    </button>
+                  </div>
+                } @else {
+                  <div class="problem-thanks">{{ t(ui.thanks) }}</div>
+                  <button type="button" class="problem-again" (click)="writeAnother()">
+                    {{ t(ui.writeAnother) }}
+                  </button>
+                }
+              </div>
+            } @else {
+              <ul class="sub-list">
+                @for (sub of item.subItems; track sub.id) {
+                  <li class="faq-item" [class.is-open]="openedSubId === sub.id">
+                    <button
+                      type="button"
+                      class="faq-question sub-question"
+                      [attr.aria-expanded]="openedSubId === sub.id"
+                      [attr.aria-controls]="'sub-answer-' + sub.id"
+                      (click)="toggleSub(sub.id)"
+                    >
+                      <span class="faq-question-text">{{ t(sub.title) }}</span>
+                      <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="faq-answer" [id]="'sub-answer-' + sub.id">
+                      <div class="faq-answer-inner">
+                        @if (openedSubId === sub.id) {
+                          <div class="sub-content">
+                            <video [src]="sub.video" controls preload="metadata" playsinline></video>
+                            <p>{{ t(sub.text) }}</p>
+                            <img [src]="sub.gif" [alt]="t(sub.title)" loading="lazy" />
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
           </div>
         </div>
       </li>
