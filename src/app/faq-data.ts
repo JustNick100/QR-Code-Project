@@ -10,7 +10,7 @@ function placeholders(sectionId: number): FaqSubItem[] {
       kk: 'Мұнда нұсқаулық мәтіні болады.',
     },
     video: 'videos/instruction.mp4',
-    gif: 'gifs/example.gif',
+    
   }));
 }
 
@@ -24,7 +24,7 @@ function video(id: number, file: string, ru: string, kk: string): FaqSubItem {
       kk: 'Мұнда нұсқаулық мәтіні болады.',
     },
     video: `videos/${file}.mp4`,
-    gif: 'gifs/example.gif',
+    
   };
 }
 
@@ -66,7 +66,6 @@ export const FAQ_ITEMS: FaqItem[] = [
           kk: 'Мұнда нұсқаулық мәтіні болады.',
         },
         video: 'videos/7.mp4',
-        gif: 'gifs/example.gif',
       },
       {
         id: 22,
@@ -76,7 +75,7 @@ export const FAQ_ITEMS: FaqItem[] = [
           kk: 'Мұнда нұсқаулық мәтіні болады.',
         },
         video: 'videos/71.mp4',
-        gif: 'gifs/example.gif',
+        
       },
     ],
   },
