@@ -1,7 +1,7 @@
 import { Translated } from './faq-item.model';
 
 export const UI = {
-  institute: { ru: 'Институт ФМЦТ', kk: 'ФМЦТ институты' },
+  institute: { ru: 'факультет ФМЦТ', kk: 'ФМЦТ факультеті' },
   technopark: { ru: 'Технопарк Digital Lady', kk: 'Digital Lady технопаркі' },
     badge: { ru: 'Образовательный проект', kk: 'Білім беру жобасы' },
   titleLine1: { ru: 'Проблема в', kk: 'Компьютерлік сыныпта' },
