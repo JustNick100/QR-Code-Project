@@ -577,3 +577,21 @@
   padding: 0.25rem 1rem 1.25rem;
 }
 
+/* Картинка вверху */
+.banner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.banner img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 10rem;
+  object-fit: contain;
+}

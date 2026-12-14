@@ -7,7 +7,7 @@
   --line: #e1e3f5;
   --accent: #4f46e5;
   --accent-2: #7c3aed;
-  --radius: 20px;
+  --radius: 1.25rem;
   --shadow: 0 6px 24px rgba(79, 70, 229, 0.1);
 }
 
@@ -26,4 +26,23 @@ body {
     radial-gradient(36rem 22rem at 108% 12%, rgba(99, 102, 241, 0.16), transparent 70%),
     radial-gradient(40rem 24rem at 100% 100%, rgba(56, 189, 248, 0.2), transparent 70%),
     var(--paper);
+}
+
+/* Увеличиваем интерфейс на больших экранах: всё, что задано в rem, растёт пропорционально */
+@media (min-width: 1280px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 150%;
+  }
 }
