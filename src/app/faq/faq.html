@@ -1,54 +1,168 @@
 <main class="faq">
-  <div class="lang-switch" role="group" aria-label="Тіл / Язык">
-    <button
-      type="button"
-      class="lang-btn"
-      [class.is-active]="lang === 'kk'"
-      [attr.aria-pressed]="lang === 'kk'"
-      (click)="setLang('kk')"
-    >
-      ҚАЗ
-    </button>
-    <button
-      type="button"
-      class="lang-btn"
-      [class.is-active]="lang === 'ru'"
-      [attr.aria-pressed]="lang === 'ru'"
-      (click)="setLang('ru')"
-    >
-      РУС
-    </button>
+  <main class="faq">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <path d="M24 8 3 19l21 11 21-11L24 8Z" fill="currentColor" />
+          <path d="M11 25v9c0 3 6 6 13 6s13-3 13-6v-9l-13 7-13-7Z" fill="currentColor" opacity=".75" />
+          <path d="M42 21v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <div class="brand-text">
+        <strong>{{ t(ui.institute) }}</strong>
+        <span>{{ t(ui.technopark) }}</span>
+      </div>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Тіл / Язык">
+      <button
+        type="button"
+        class="lang-btn"
+        [class.is-active]="lang === 'kk'"
+        [attr.aria-pressed]="lang === 'kk'"
+        (click)="setLang('kk')"
+      >
+        ҚАЗ
+      </button>
+      <button
+        type="button"
+        class="lang-btn"
+        [class.is-active]="lang === 'ru'"
+        [attr.aria-pressed]="lang === 'ru'"
+        (click)="setLang('ru')"
+      >
+        РУС
+      </button>
+    </div>
   </div>
 
-  <header class="faq-header">
-    <div class="faq-org">
-      <span>{{ t(ui.institute) }}</span>
-      <span>{{ t(ui.technopark) }}</span>
+    <header class="faq-header hero">
+    <div class="hero-text">
+      <span class="hero-badge">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"
+            fill="currentColor"
+          />
+        </svg>
+        {{ t(ui.badge) }}
+      </span>
+      <h1>
+        <span>{{ t(ui.titleLine1) }}</span>
+        <span class="hero-accent">{{ t(ui.titleLine2) }}</span>
+      </h1>
+      <p>{{ t(ui.subtitle) }}</p>
     </div>
-    <h1>{{ t(ui.title) }}</h1>
-    <p>{{ t(ui.subtitle) }}</p>
+
+    <svg class="hero-art" viewBox="0 0 320 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-screen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2b2a7a" />
+          <stop offset="1" stop-color="#4f46e5" />
+        </linearGradient>
+        <linearGradient id="hero-base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9eaff" />
+          <stop offset="1" stop-color="#b9bcec" />
+        </linearGradient>
+        <radialGradient id="hero-blob" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#a5b4fc" stop-opacity=".55" />
+          <stop offset="1" stop-color="#c4b5fd" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="170" cy="125" rx="150" ry="105" fill="url(#hero-blob)" />
+
+      <g stroke="#6366f1" stroke-width="6" stroke-linecap="round" opacity=".8">
+        <path d="M44 38 L54 62" />
+        <path d="M66 30 L74 50" />
+      </g>
+
+      <g transform="rotate(-6 165 130)">
+        <rect x="75" y="35" width="180" height="115" rx="9" fill="#1c1b4b" />
+        <rect x="82" y="42" width="166" height="101" rx="5" fill="url(#hero-screen)" />
+
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M165 66 L205 84 L165 102 L125 84 Z" />
+          <path d="M143 93 V108 C143 115 187 115 187 108 V93" />
+          <path d="M205 84 V108" />
+        </g>
+        <circle cx="205" cy="111" r="3.5" fill="#fff" />
+
+        <path
+          d="M62 150 H268 L282 164 Q283 170 276 170 H54 Q47 170 48 164 Z"
+          fill="url(#hero-base)"
+        />
+        <path d="M145 150 H185 V153 Q185 156 182 156 H148 Q145 156 145 153 Z" fill="#c7c9ee" />
+      </g>
+    </svg>
   </header>
 
-  <section class="faq-video">
-    <h2>{{ t(ui.videoTitle) }}</h2>
-    <video controls preload="metadata" playsinline>
-      <source src="videos/instruction.mp4" type="video/mp4" />
-      {{ t(ui.videoFallback) }}
-    </video>
-  </section>
+    
 
   <ul class="faq-list">
     @for (item of items; track item.id) {
-      <li class="faq-item" [class.is-open]="openedId === item.id">
+            <li class="faq-item section-card" [class.is-open]="openedId === item.id">
         <button
           type="button"
-          class="faq-question"
+          class="faq-question section-head"
           [attr.aria-expanded]="openedId === item.id"
           [attr.aria-controls]="'faq-answer-' + item.id"
           (click)="toggle(item.id)"
         >
-          <span class="faq-question-text">{{ t(item.question) }}</span>
-          <span class="faq-icon" aria-hidden="true"></span>
+          <span [class]="'section-icon tone-' + item.icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              @switch (item.icon) {
+                @case ('computer') {
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M8 20h8M12 16v4" />
+                }
+                @case ('board') {
+                  <rect x="3" y="4" width="18" height="13" rx="2" />
+                  <path d="M7 9h6M7 12.5h10M8 21l1.5-4M16 21l-1.5-4" />
+                }
+                @case ('ac') {
+                  <rect x="3" y="4" width="18" height="8" rx="2" />
+                  <path d="M7 8h6M7 16v2M12 16v4M17 16v2" />
+                }
+                @case ('panel') {
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
+                  <path d="M13 7l-3 5h4l-3 5" />
+                }
+                @case ('other') {
+                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
+                  <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" />
+                }
+              }
+            </svg>
+          </span>
+
+          <span class="section-text">
+            <span class="section-title">{{ t(item.question) }}</span>
+            <span class="section-desc">{{ t(item.description) }}</span>
+          </span>
+
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
         </button>
 
         <div class="faq-answer" [id]="'faq-answer-' + item.id">

@@ -1,16 +1,29 @@
 :root {
-  --paper: #f4f6f8;
-  --ink: #13202c;
-  --ink-soft: #3a4a58;
-  --muted: #5e6e7b;
-  --line: #cdd5dc;
-  --accent: #1b5fc2;
+  --paper: #f4f5ff;
+  --card: #ffffff;
+  --ink: #12123a;
+  --ink-soft: #3d3f6b;
+  --muted: #62648f;
+  --line: #e1e3f5;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --radius: 20px;
+  --shadow: 0 6px 24px rgba(79, 70, 229, 0.1);
+}
+
+html {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  min-height: 100vh;
   color: var(--ink);
   font-family: 'Golos Text', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-}/* You can add global styles to this file, and also import other style files */
+  background:
+    radial-gradient(40rem 22rem at -8% -4%, rgba(124, 58, 237, 0.2), transparent 70%),
+    radial-gradient(36rem 22rem at 108% 12%, rgba(99, 102, 241, 0.16), transparent 70%),
+    radial-gradient(40rem 24rem at 100% 100%, rgba(56, 189, 248, 0.2), transparent 70%),
+    var(--paper);
+}

@@ -9,9 +9,13 @@ export interface FaqSubItem {
   gif: string;
 }
 
+export type SectionIcon = 'computer' | 'board' | 'ac' | 'panel' | 'other';
+
 export interface FaqItem {
   id: number;
   question: Translated;
+  description: Translated;
+  icon: SectionIcon;
   isForm?: boolean;
   subItems: FaqSubItem[];
 }
