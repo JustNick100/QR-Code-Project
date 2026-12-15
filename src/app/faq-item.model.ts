@@ -6,7 +6,7 @@ export interface FaqSubItem {
   id: number;
   title: Translated;
   text: Translated;
-  video: string;
+  video?: string;
 }
 
 export interface FaqItem {

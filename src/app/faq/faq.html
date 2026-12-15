@@ -1,8 +1,8 @@
 <main class="faq">
-  <main class="faq">
-      <div class="banner">
+  <div class="banner">
     <img src="images/banner.png" alt="" />
   </div>
+
   <div class="topbar">
     <div class="brand">
       <span class="brand-logo" aria-hidden="true">
@@ -40,7 +40,7 @@
     </div>
   </div>
 
-    <header class="faq-header hero">
+  <header class="faq-header hero">
     <div class="hero-text">
       <span class="hero-badge">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -101,11 +101,9 @@
     </svg>
   </header>
 
-    
-
   <ul class="faq-list">
     @for (item of items; track item.id) {
-            <li class="faq-item section-card" [class.is-open]="openedId === item.id">
+      <li class="faq-item section-card" [class.is-open]="openedId === item.id">
         <button
           type="button"
           class="faq-question section-head"
@@ -180,17 +178,23 @@
                     maxlength="1000"
                     [placeholder]="t(ui.formPlaceholder)"
                     [value]="problemText"
+                    [disabled]="sending"
                     (input)="onProblemInput($event)"
                   ></textarea>
+
+                  @if (sendFailed) {
+                    <div class="problem-error" role="alert">{{ t(ui.sendError) }}</div>
+                  }
+
                   <div class="problem-footer">
                     <span class="problem-counter">{{ problemText.length }} / 1000</span>
                     <button
                       type="button"
                       class="problem-send"
-                      [disabled]="!problemText.trim()"
+                      [disabled]="!problemText.trim() || sending"
                       (click)="send()"
                     >
-                      {{ t(ui.send) }}
+                      {{ sending ? t(ui.sending) : t(ui.send) }}
                     </button>
                   </div>
                 } @else {
@@ -219,7 +223,9 @@
                       <div class="faq-answer-inner">
                         @if (openedSubId === sub.id) {
                           <div class="sub-content">
-                            <video [src]="sub.video" controls preload="metadata" playsinline></video>
+                            @if (sub.video; as videoSrc) {
+  <video [src]="videoSrc" controls preload="metadata" playsinline></video>
+}
                             <p>{{ t(sub.text) }}</p>
                           </div>
                         }

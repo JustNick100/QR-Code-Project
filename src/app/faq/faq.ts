@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FAQ_ITEMS } from '../faq-data';
 import { FaqItem, Lang, Translated } from '../faq-item.model';
 import { UI } from '../ui-texts';
@@ -10,6 +10,11 @@ import { UI } from '../ui-texts';
   styleUrl: './faq.css',
 })
 export class Faq {
+  private cdr = inject(ChangeDetectorRef);
+
+  // Сюда вставь ключ из письма Web3Forms (он не секретный)
+  private readonly accessKey = '785f13bd-e25a-4b95-84a1-676876b89a7e';
+
   items: FaqItem[] = FAQ_ITEMS;
   ui = UI;
   lang: Lang = 'ru';
@@ -19,6 +24,8 @@ export class Faq {
 
   problemText = '';
   sent = false;
+  sending = false;
+  sendFailed = false;
 
   setLang(lang: Lang): void {
     this.lang = lang;
@@ -42,18 +49,48 @@ export class Faq {
     this.problemText = (event.target as HTMLTextAreaElement).value;
   }
 
-  send(): void {
+  async send(): Promise<void> {
     const text = this.problemText.trim();
-    if (!text) {
+    if (!text || this.sending) {
       return;
     }
-    // Здесь позже появится настоящая отправка
-    console.log('Проблема:', text);
-    this.sent = true;
-    this.problemText = '';
+
+    this.sending = true;
+    this.sendFailed = false;
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: this.accessKey,
+          subject: 'Проблема в компьютерном классе',
+          from_name: 'Сайт компьютерных классов',
+          message: text,
+          language: this.lang === 'kk' ? 'Қазақша' : 'Русский',
+        }),
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        this.sent = true;
+        this.problemText = '';
+      } else {
+        this.sendFailed = true;
+      }
+    } catch {
+      this.sendFailed = true;
+    } finally {
+      this.sending = false;
+      this.cdr.markForCheck();
+    }
   }
 
   writeAnother(): void {
     this.sent = false;
+    this.sendFailed = false;
   }
 }

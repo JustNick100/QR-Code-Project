@@ -9,8 +9,6 @@ function placeholders(sectionId: number): FaqSubItem[] {
       ru: 'Здесь будет текст инструкции.',
       kk: 'Мұнда нұсқаулық мәтіні болады.',
     },
-    video: 'videos/instruction.mp4',
-    
   }));
 }
 
@@ -65,7 +63,7 @@ export const FAQ_ITEMS: FaqItem[] = [
           ru: 'Здесь будет текст инструкции.',
           kk: 'Мұнда нұсқаулық мәтіні болады.',
         },
-        video: 'videos/7.mp4',
+        video: 'videos/71.mp4',
       },
       {
         id: 22,
@@ -74,7 +72,7 @@ export const FAQ_ITEMS: FaqItem[] = [
           ru: 'Здесь будет текст инструкции.',
           kk: 'Мұнда нұсқаулық мәтіні болады.',
         },
-        video: 'videos/71.mp4',
+        video: 'videos/7.mp4',
         
       },
     ],
